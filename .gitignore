@@ -1,0 +1,28 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build artifacts
+*.zip
+dist/
+build/
+
+# Development
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Chrome extension unpacked
+*.crx
+*.pem
+
+# Temporary files
+*.tmp
+*.temp
+*.log

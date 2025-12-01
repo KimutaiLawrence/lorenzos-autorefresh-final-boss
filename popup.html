@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lorenzo's Auto Refresh - Final Boss</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Lorenzo's Auto Refresh</h1>
+      <span class="subtitle">Final Boss</span>
+    </header>
+
+    <!-- Quick Status -->
+    <section class="quick-status" id="quick-status">
+      <div class="status-indicator inactive" id="status-indicator">
+        <span class="dot"></span>
+        <span id="status-text">Inactive</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value" id="total-refreshes">0</span>
+          <span class="stat-label">Refreshes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="session-time">00:00</span>
+          <span class="stat-label">Session</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="nav-btn active" data-tab="main">Main</button>
+      <button class="nav-btn" data-tab="tabs">Tabs</button>
+      <button class="nav-btn" data-tab="advanced">Advanced</button>
+      <button class="nav-btn" data-tab="logs">Logs</button>
+    </nav>
+
+    <!-- Main Tab -->
+    <div class="tab-content active" id="tab-main">
+      <!-- Global Mode Selection -->
+      <section class="section">
+        <h2>Refresh Strategy</h2>
+        <div class="strategy-selector">
+          <label class="strategy-option">
+            <input type="radio" name="strategy" value="random" checked>
+            <div class="strategy-card">
+              <strong>Random Intervals</strong>
+              <span>Unpredictable timing to avoid detection</span>
+            </div>
+          </label>
+          <label class="strategy-option">
+            <input type="radio" name="strategy" value="equal">
+            <div class="strategy-card">
+              <strong>Equal Intervals</strong>
+              <span>Consistent refresh timing</span>
+            </div>
+          </label>
+          <label class="strategy-option">
+            <input type="radio" name="strategy" value="humanlike">
+            <div class="strategy-card">
+              <strong>Human-Like Pattern</strong>
+              <span>Variable intervals with natural variance</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Equal Interval Settings -->
+      <section class="section" id="equal-settings">
+        <h2>Fixed Interval</h2>
+        <div class="input-row">
+          <div class="input-group">
+            <label>Refresh every:</label>
+            <div class="time-input">
+              <input type="number" id="equal-interval" min="1" value="5">
+              <select id="equal-unit">
+                <option value="seconds">Seconds</option>
+                <option value="minutes" selected>Minutes</option>
+                <option value="hours">Hours</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Random Interval Settings -->
+      <section class="section" id="random-settings">
+        <h2>Random Interval Range</h2>
+        <div class="input-row">
+          <div class="input-group">
+            <label>Minimum:</label>
+            <div class="time-input">
+              <input type="number" id="random-min" min="1" value="1">
+              <select id="random-min-unit">
+                <option value="seconds">Sec</option>
+                <option value="minutes" selected>Min</option>
+                <option value="hours">Hr</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Maximum:</label>
+            <div class="time-input">
+              <input type="number" id="random-max" min="1" value="20">
+              <select id="random-max-unit">
+                <option value="seconds">Sec</option>
+                <option value="minutes" selected>Min</option>
+                <option value="hours">Hr</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="hint">Tip: Use varied ranges (1-20 min) to appear more natural</div>
+      </section>
+
+      <!-- Human-Like Settings -->
+      <section class="section hidden" id="humanlike-settings">
+        <h2>Human-Like Configuration</h2>
+        <div class="input-row">
+          <div class="input-group">
+            <label>Base interval:</label>
+            <div class="time-input">
+              <input type="number" id="humanlike-base" min="1" value="5">
+              <select id="humanlike-unit">
+                <option value="minutes" selected>Minutes</option>
+                <option value="hours">Hours</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Variance (+/-):</label>
+            <div class="time-input">
+              <input type="number" id="humanlike-variance" min="0" max="100" value="50">
+              <span class="unit-label">%</span>
+            </div>
+          </div>
+        </div>
+        <div class="hint">Base 5min with 50% variance = 2.5-7.5 min range</div>
+      </section>
+
+      <!-- Countdown Display -->
+      <section class="section" id="countdown-section">
+        <div class="countdown-display">
+          <span class="countdown-label">Next refresh in:</span>
+          <span class="countdown-value" id="countdown">--:--</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tabs Management Tab -->
+    <div class="tab-content" id="tab-tabs">
+      <section class="section">
+        <h2>Tab Refresh Mode</h2>
+        <div class="tab-mode-selector">
+          <label class="mode-option">
+            <input type="radio" name="tab-mode" value="current" checked>
+            <span>Current tab only</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="tab-mode" value="selected">
+            <span>Selected tabs (random pick)</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="tab-mode" value="all-random">
+            <span>All tabs (random pick)</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="tab-mode" value="round-robin">
+            <span>All selected (round-robin)</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="tab-mode" value="per-tab">
+            <span>Per-tab custom intervals</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Tab List -->
+      <section class="section" id="tab-list-section">
+        <div class="section-header">
+          <h2>Open Tabs</h2>
+          <div class="tab-actions">
+            <button id="refresh-tabs-btn" class="icon-btn" title="Refresh list">Reload</button>
+            <button id="select-all-btn" class="icon-btn">All</button>
+            <button id="deselect-all-btn" class="icon-btn">None</button>
+          </div>
+        </div>
+        <div class="tab-filter">
+          <input type="text" id="tab-filter" placeholder="Filter tabs...">
+        </div>
+        <div id="tab-list" class="tab-list"></div>
+      </section>
+
+      <!-- Per-Tab Settings (shown when per-tab mode selected) -->
+      <section class="section hidden" id="per-tab-settings">
+        <h2>Per-Tab Intervals</h2>
+        <div class="hint">Configure individual refresh intervals for each selected tab</div>
+        <div id="per-tab-config" class="per-tab-config"></div>
+      </section>
+    </div>
+
+    <!-- Advanced Settings Tab -->
+    <div class="tab-content" id="tab-advanced">
+      <!-- Anti-Detection -->
+      <section class="section">
+        <h2>Anti-Detection Features</h2>
+        <label class="toggle-option">
+          <input type="checkbox" id="add-jitter" checked>
+          <span class="toggle-label">Add random jitter (+/- 10%)</span>
+        </label>
+        <label class="toggle-option">
+          <input type="checkbox" id="avoid-patterns" checked>
+          <span class="toggle-label">Avoid repetitive patterns</span>
+        </label>
+        <label class="toggle-option">
+          <input type="checkbox" id="simulate-activity">
+          <span class="toggle-label">Simulate page activity after refresh</span>
+        </label>
+        <label class="toggle-option">
+          <input type="checkbox" id="soft-refresh">
+          <span class="toggle-label">Use soft refresh when possible</span>
+        </label>
+      </section>
+
+      <!-- Quiet Hours -->
+      <section class="section">
+        <h2>Quiet Hours</h2>
+        <label class="toggle-option">
+          <input type="checkbox" id="enable-quiet-hours">
+          <span class="toggle-label">Enable quiet hours (pause refreshing)</span>
+        </label>
+        <div class="quiet-hours-config hidden" id="quiet-hours-config">
+          <div class="input-row">
+            <div class="input-group">
+              <label>From:</label>
+              <input type="time" id="quiet-start" value="23:00">
+            </div>
+            <div class="input-group">
+              <label>To:</label>
+              <input type="time" id="quiet-end" value="07:00">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Auto-Start -->
+      <section class="section">
+        <h2>Automation</h2>
+        <label class="toggle-option">
+          <input type="checkbox" id="auto-start">
+          <span class="toggle-label">Auto-start on browser launch</span>
+        </label>
+        <label class="toggle-option">
+          <input type="checkbox" id="persist-across-restart" checked>
+          <span class="toggle-label">Resume after browser restart</span>
+        </label>
+        <label class="toggle-option">
+          <input type="checkbox" id="notify-on-refresh">
+          <span class="toggle-label">Show notification on refresh</span>
+        </label>
+      </section>
+
+      <!-- URL Patterns -->
+      <section class="section">
+        <h2>URL Patterns (Priority Refresh)</h2>
+        <div class="hint">Tabs matching these patterns get higher refresh priority</div>
+        <textarea id="priority-urls" placeholder="fiverr.com&#10;upwork.com&#10;freelancer.com"></textarea>
+      </section>
+
+      <!-- Import/Export -->
+      <section class="section">
+        <h2>Settings Backup</h2>
+        <div class="button-row">
+          <button id="export-settings" class="secondary-btn">Export Settings</button>
+          <button id="import-settings" class="secondary-btn">Import Settings</button>
+        </div>
+        <input type="file" id="import-file" accept=".json" style="display:none">
+      </section>
+    </div>
+
+    <!-- Logs Tab -->
+    <div class="tab-content" id="tab-logs">
+      <section class="section">
+        <div class="section-header">
+          <h2>Activity Log</h2>
+          <button id="clear-logs" class="icon-btn">Clear</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-val" id="log-total">0</span>
+            <span class="stat-lbl">Total</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="log-today">0</span>
+            <span class="stat-lbl">Today</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="log-errors">0</span>
+            <span class="stat-lbl">Errors</span>
+          </div>
+        </div>
+        <div id="log-container" class="log-container"></div>
+      </section>
+    </div>
+
+    <!-- Main Controls -->
+    <section class="controls">
+      <button id="start-btn" class="primary-btn">Start Refreshing</button>
+      <button id="stop-btn" class="danger-btn hidden">Stop Refreshing</button>
+    </section>
+
+    <footer>
+      <span>v1.0.0</span>
+      <a href="#" id="help-link">Help</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
